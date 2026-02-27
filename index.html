@@ -5,238 +5,293 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creator Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --black: #080808;
-      --surface: #0D0D0D;
-      --border: rgba(255,255,255,0.07);
-      --border-strong: rgba(255,255,255,0.14);
-      --text: #E8E4DC;
-      --muted: #4A4A4A;
-      --dim: #2A2A2A;
-      --gold: #C9A96E;
-      --nishka: #E07070;
-      --cj: #6EC4BF;
-      --jaaziel: #9B8FE0;
-      --mrigna: #E0C56E;
-      --live: #5DBF7A;
+      --bg: #F7F5F2;
+      --surface: #FFFFFF;
+      --border: #E5E1DB;
+      --border-strong: #CCC8C0;
+      --text: #1A1814;
+      --text-2: #6B6560;
+      --text-3: #A8A39C;
+      --accent: #2563EB;
+      --nishka: #D14545;
+      --cj: #1A9E8A;
+      --jaaziel: #6E54C8;
+      --mrigna: #C47E1A;
+      --live: #16A34A;
+      --gold: #8B6914;
     }
 
     html { font-size: 14px; }
     body {
-      font-family: 'Geist', sans-serif;
-      background: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      font-weight: 300;
-      letter-spacing: 0.01em;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.4;
+      font-weight: 400;
     }
 
     header {
       border-bottom: 1px solid var(--border);
       padding: 0 48px;
-      height: 64px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8,8,8,0.96);
-      backdrop-filter: blur(16px);
+      background: rgba(247,245,242,0.97);
+      backdrop-filter: blur(12px);
     }
 
-    .header-brand { display: flex; align-items: center; gap: 20px; }
-    .brand-name { font-family: 'Instrument Serif', serif; font-size: 18px; color: var(--text); letter-spacing: -0.02em; }
+    .header-brand { display: flex; align-items: center; gap: 16px; }
+    .brand-name { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text); letter-spacing: -0.01em; }
     .brand-divider { width: 1px; height: 16px; background: var(--border-strong); }
-    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
+    .brand-sub { font-size: 11px; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
 
-    .header-right { display: flex; align-items: center; gap: 12px; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
 
     #date-picker {
-      background: transparent;
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       padding: 7px 32px 7px 12px;
       color: var(--text);
       font-size: 12px;
-      font-family: 'Geist', sans-serif;
-      font-weight: 300;
-      cursor: pointer;
-      letter-spacing: 0.03em;
-      outline: none;
-      min-width: 160px;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%234A4A4A' stroke-width='1.2'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      transition: border-color 0.2s;
-    }
-    #date-picker:hover { border-color: rgba(255,255,255,0.22); }
-    #date-picker option { background: #111; }
-
-    #refresh-btn {
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      padding: 7px 18px;
-      color: var(--muted);
-      font-size: 11px;
-      font-family: 'Geist', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-weight: 400;
       cursor: pointer;
-      letter-spacing: 0.1em;
+      outline: none;
+      min-width: 170px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23A8A39C' stroke-width='1.4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      border-radius: 6px;
+      transition: border-color 0.15s;
+    }
+    #date-picker:hover { border-color: var(--text-2); }
+    #date-picker option { background: #fff; }
+
+    #refresh-btn {
+      background: var(--text);
+      border: none;
+      padding: 7px 18px;
+      color: #fff;
+      font-size: 11px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       display: flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.2s;
+      border-radius: 6px;
+      transition: opacity 0.15s;
     }
-    #refresh-btn:hover { border-color: var(--gold); color: var(--gold); }
-    #refresh-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+    #refresh-btn:hover { opacity: 0.8; }
+    #refresh-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .spin { animation: spin 1s linear infinite; display: inline-block; }
 
-    main { max-width: 1000px; margin: 0 auto; padding: 64px 48px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 48px 48px 80px; }
 
     /* States */
     .center-state { text-align: center; padding: 120px 20px; }
-    .state-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
-    .center-state h2 { font-family: 'Instrument Serif', serif; font-size: 36px; color: var(--text); font-weight: 400; margin-bottom: 12px; letter-spacing: -0.03em; }
-    .center-state p { font-size: 13px; color: var(--muted); margin-bottom: 40px; }
+    .state-eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-3); margin-bottom: 20px; }
+    .center-state h2 { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--text); font-weight: 400; margin-bottom: 10px; }
+    .center-state p { font-size: 13px; color: var(--text-2); margin-bottom: 36px; }
     .load-btn {
-      background: transparent; border: 1px solid var(--border-strong);
-      padding: 11px 36px; color: var(--text); font-size: 11px;
-      font-family: 'Geist', sans-serif; font-weight: 400; cursor: pointer;
-      letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.2s;
+      background: var(--text); border: none;
+      padding: 11px 36px; color: #fff; font-size: 11px;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer;
+      letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px;
+      transition: opacity 0.15s;
     }
-    .load-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .load-btn:hover { opacity: 0.8; }
 
     .error-box {
-      border: 1px solid rgba(224,112,112,0.2); padding: 20px 24px;
-      color: #E07070; font-size: 13px; margin-bottom: 24px; background: rgba(224,112,112,0.03);
+      border: 1px solid #FCA5A5; padding: 18px 22px;
+      color: #DC2626; font-size: 13px; margin-bottom: 24px;
+      background: #FFF5F5; border-radius: 8px;
     }
-    .error-box strong { display: block; margin-bottom: 6px; font-weight: 400; letter-spacing: 0.05em; }
+    .error-box strong { display: block; margin-bottom: 6px; font-weight: 500; }
     .retry {
-      margin-top: 14px; background: transparent; border: 1px solid rgba(224,112,112,0.3);
-      padding: 6px 16px; color: #E07070; font-size: 11px; font-family: 'Geist', sans-serif;
-      cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-top: 12px; background: transparent; border: 1px solid #FCA5A5;
+      padding: 6px 16px; color: #DC2626; font-size: 11px; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px;
     }
 
     /* Sheet status */
     .sheet-status {
-      display: flex; gap: 28px; margin-bottom: 56px;
-      padding-bottom: 28px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      display: flex; gap: 24px; margin-bottom: 44px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
-    .sheet-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
-    .sheet-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
-    .sheet-dot.ok { background: var(--live); box-shadow: 0 0 6px var(--live); }
+    .sheet-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-2); }
+    .sheet-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; }
+    .sheet-dot.ok { background: var(--live); }
     .sheet-dot.warn { background: var(--mrigna); }
     .sheet-dot.err { background: var(--nishka); }
-    .sheet-count { color: var(--text); font-weight: 400; }
+    .sheet-count { color: var(--text); font-weight: 500; margin-left: 2px; }
 
     /* Hero */
     .hero {
       display: grid; grid-template-columns: 1fr auto;
       align-items: end; gap: 48px;
-      margin-bottom: 56px; padding-bottom: 48px; border-bottom: 1px solid var(--border);
+      margin-bottom: 44px; padding-bottom: 40px; border-bottom: 1px solid var(--border);
     }
-    .hero-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
-    .hero-count-row { display: flex; align-items: baseline; gap: 20px; }
-    .hero-count { font-family: 'Instrument Serif', serif; font-size: 104px; line-height: 0.88; color: var(--text); letter-spacing: -0.05em; }
-    .hero-count-sub { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; max-width: 110px; }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+    .hero-count-row { display: flex; align-items: baseline; gap: 18px; }
+    .hero-count { font-family: 'DM Serif Display', serif; font-size: 96px; line-height: 0.88; color: var(--text); letter-spacing: -0.04em; }
+    .hero-count-sub { font-size: 13px; color: var(--text-2); font-weight: 400; line-height: 1.6; max-width: 100px; }
 
     /* POC grid */
-    .poc-grid { display: flex; gap: 1px; }
+    .poc-grid { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .poc-pill {
-      padding: 18px 22px; cursor: pointer; transition: all 0.15s;
-      border: 1px solid var(--border); min-width: 82px; text-align: center;
+      padding: 14px 18px; cursor: pointer; transition: all 0.15s;
+      border: 1px solid var(--border); min-width: 80px; text-align: center;
+      border-radius: 8px; background: var(--surface);
     }
-    .poc-pill:not(.inactive):hover { border-color: var(--border-strong); background: rgba(255,255,255,0.02); }
-    .poc-pill.inactive { opacity: 0.25; cursor: default; }
-    .poc-pill.active { background: rgba(255,255,255,0.025); }
-    .poc-num { font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
-    .poc-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; font-weight: 400; }
+    .poc-pill:not(.inactive):hover { border-color: var(--border-strong); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .poc-pill.inactive { opacity: 0.35; cursor: default; }
+    .poc-pill.active { border-color: currentColor; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .poc-num { font-family: 'DM Serif Display', serif; font-size: 28px; line-height: 1; }
+    .poc-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-top: 4px; font-weight: 500; }
 
     /* Filter bar */
     .filter-bar {
-      display: flex; align-items: center; gap: 0;
-      margin-bottom: 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      margin-bottom: 0; border-bottom: 1px solid var(--border); gap: 0;
     }
-    .filter-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); margin-right: 20px; flex-shrink: 0; padding: 10px 0; }
+    .filter-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-right: 16px; flex-shrink: 0; padding: 10px 0; }
     .filter-tab {
-      background: transparent; border: none; border-bottom: 1px solid transparent;
-      padding: 12px 14px; color: var(--muted); font-size: 11px; font-family: 'Geist', sans-serif;
-      font-weight: 400; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase;
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      padding: 11px 13px; color: var(--text-2); font-size: 11px; font-family: 'DM Sans', sans-serif;
+      font-weight: 500; cursor: pointer; letter-spacing: 0.05em; text-transform: uppercase;
       transition: all 0.15s; margin-bottom: -1px; white-space: nowrap;
     }
-    .filter-tab:hover { color: rgba(232,228,220,0.7); }
-    .filter-tab.active { color: var(--text); border-bottom-color: var(--gold); }
-    .filter-count { font-size: 10px; opacity: 0.4; margin-left: 5px; }
+    .filter-tab:hover { color: var(--text); }
+    .filter-tab.active { color: var(--text); }
+    .filter-count { font-size: 10px; opacity: 0.45; margin-left: 4px; font-weight: 400; }
 
     /* Cards */
     #cards { display: flex; flex-direction: column; }
-    .card { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.12s; }
+    .card { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; }
     .card:first-child { border-top: 1px solid var(--border); }
-    .card:hover { background: rgba(255,255,255,0.018); }
-    .card.expanded { background: rgba(255,255,255,0.022); }
+    .card:hover { background: rgba(0,0,0,0.018); }
+    .card.expanded { background: rgba(0,0,0,0.02); }
 
     .card-row {
       display: grid;
-      grid-template-columns: 36px 1fr auto auto auto;
+      grid-template-columns: 32px 1fr auto auto auto;
       align-items: center;
-      gap: 28px;
-      padding: 20px 0;
+      gap: 24px;
+      padding: 16px 0;
     }
-    .card-idx { font-size: 11px; color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; font-weight: 300; }
-    .card-name { font-size: 14px; color: var(--text); font-weight: 400; letter-spacing: 0.005em; }
-    .card-poc { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
-    .card-sheet { font-size: 11px; color: var(--muted); font-weight: 300; }
-    .live-pill { display: flex; align-items: center; gap: 6px; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--live); }
-    .live-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--live); animation: blink 2s infinite; }
+    .card-idx { font-size: 11px; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; font-weight: 400; }
+    .card-name { font-size: 14px; color: var(--text); font-weight: 500; }
+    .card-poc { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+    .card-sheet { font-size: 11px; color: var(--text-3); font-weight: 400; }
+    .live-pill { display: flex; align-items: center; gap: 5px; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--live); font-weight: 600; }
+    .live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--live); animation: blink 2s infinite; }
 
     .card-details {
-      padding: 4px 0 28px 64px;
+      padding: 4px 0 24px 56px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 20px;
       animation: fadeIn 0.15s ease;
     }
-    .detail-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
-    .detail-value { font-size: 13px; color: var(--text); font-weight: 300; }
+    .detail-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 4px; font-weight: 500; }
+    .detail-value { font-size: 13px; color: var(--text); font-weight: 400; }
     .detail-link { grid-column: 1 / -1; }
-    .detail-link a { font-size: 12px; color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,169,110,0.25); word-break: break-all; transition: border-color 0.15s; }
-    .detail-link a:hover { border-color: var(--gold); }
+    .detail-link a { font-size: 12px; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(37,99,235,0.2); word-break: break-all; transition: border-color 0.15s; }
+    .detail-link a:hover { border-color: var(--accent); }
 
     /* Empty */
-    .empty { padding: 80px 0; }
-    .empty-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
-    .empty h3 { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--muted); font-weight: 400; font-style: italic; letter-spacing: -0.02em; }
+    .empty { padding: 72px 0; }
+    .empty-eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+    .empty h3 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--text-2); font-weight: 400; font-style: italic; }
 
     /* Footer */
     .dash-footer {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; gap: 32px; flex-wrap: wrap; font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; gap: 28px; flex-wrap: wrap; font-size: 11px; color: var(--text-2);
     }
-    .dash-footer b { color: var(--text); font-weight: 400; }
-    .dash-footer .time { margin-left: auto; color: var(--dim); }
+    .dash-footer b { color: var(--text); font-weight: 500; }
+    .dash-footer .time { margin-left: auto; color: var(--text-3); }
+
+    /* ── Bar Chart ── */
+    .chart-section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .chart-header {
+      display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px;
+    }
+    .chart-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); }
+    .chart-sub { font-size: 11px; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .chart-wrap { position: relative; }
+    .chart-grid {
+      display: flex; align-items: flex-end; gap: 10px;
+      padding: 0 0 0 40px;
+      min-height: 200px;
+      position: relative;
+    }
+    /* Y axis lines */
+    .chart-yaxis {
+      position: absolute; left: 0; top: 0; bottom: 28px; width: 40px;
+      display: flex; flex-direction: column-reverse; justify-content: space-between;
+    }
+    .y-label { font-size: 10px; color: var(--text-3); text-align: right; padding-right: 10px; font-variant-numeric: tabular-nums; }
+    .chart-lines {
+      position: absolute; left: 40px; right: 0; top: 0; bottom: 28px;
+      display: flex; flex-direction: column-reverse; justify-content: space-between;
+      pointer-events: none;
+    }
+    .chart-line { height: 1px; background: var(--border); width: 100%; }
+    .chart-line:first-child { background: transparent; }
+
+    .bar-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      min-width: 0;
+    }
+    .bar-wrap {
+      width: 100%; height: 180px; display: flex; align-items: flex-end;
+      position: relative;
+    }
+    .bar {
+      width: 100%; border-radius: 4px 4px 0 0;
+      transition: height 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.15s;
+      cursor: pointer;
+      position: relative;
+    }
+    .bar:hover { opacity: 0.8; }
+    .bar-count {
+      position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+      font-size: 10px; font-weight: 600; color: var(--text);
+      opacity: 0; transition: opacity 0.15s; white-space: nowrap;
+    }
+    .bar:hover .bar-count { opacity: 1; }
+    .bar-zero { height: 3px !important; background: var(--border) !important; border-radius: 2px; }
+    .bar-label-row { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1px; padding-bottom: 4px; }
+    .bar-date { font-size: 9px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; }
+    .bar-day { font-size: 9px; color: var(--text-3); letter-spacing: 0.05em; text-transform: uppercase; text-align: center; }
+    .bar-today-marker { font-size: 8px; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
 
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
     @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
     @keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes slideUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes growBar { from{height:0} to{height:var(--h)} }
 
-    .card { animation: slideUp 0.35s ease both; }
+    .card { animation: slideUp 0.3s ease both; }
     .card:nth-child(1)  { animation-delay: 0.00s; }
     .card:nth-child(2)  { animation-delay: 0.04s; }
     .card:nth-child(3)  { animation-delay: 0.08s; }
@@ -244,8 +299,7 @@
     .card:nth-child(5)  { animation-delay: 0.16s; }
     .card:nth-child(6)  { animation-delay: 0.20s; }
     .card:nth-child(7)  { animation-delay: 0.24s; }
-    .card:nth-child(8)  { animation-delay: 0.28s; }
-    .card:nth-child(n+9){ animation-delay: 0.30s; }
+    .card:nth-child(n+8){ animation-delay: 0.28s; }
   </style>
 </head>
 <body>
@@ -278,7 +332,7 @@
 
   <div id="loading-state" class="center-state" style="display:none">
     <div class="state-eyebrow">Please wait</div>
-    <h2 style="color:var(--muted);font-style:italic">Fetching sheets…</h2>
+    <h2 style="color:var(--text-2);font-style:italic">Fetching sheets…</h2>
   </div>
 
   <div id="error-state" style="display:none">
@@ -316,6 +370,21 @@
       <span>Showing: <b id="live-count">0</b></span>
       <span class="time" id="updated-time"></span>
     </div>
+
+    <!-- Bar Chart -->
+    <div class="chart-section">
+      <div class="chart-header">
+        <span class="chart-title">Videos Going Live</span>
+        <span class="chart-sub">–5 to +7 days</span>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-grid" id="bar-chart">
+          <div class="chart-yaxis" id="y-axis"></div>
+          <div class="chart-lines" id="y-lines"></div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
 </main>
@@ -324,12 +393,14 @@
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5uTPAO1w__BUU3K9IsAwr3MTtjHpWX_lZZH8fXEXvclU1hcxZUPciYSvIv-N_sLzG/exec";
   const SHEETS = ["Micro Creators Nishka", "Nano Micro CJ", "Jaaziel's List", "Mrigna's List"];
   const POC_META = {
-    "Nishka":  { color: "#E07070" },
-    "C J":     { color: "#6EC4BF" },
-    "Jaaziel": { color: "#9B8FE0" },
-    "Mrigna":  { color: "#E0C56E" },
+    "Nishka":  { color: "#D14545" },
+    "C J":     { color: "#1A9E8A" },
+    "Jaaziel": { color: "#6E54C8" },
+    "Mrigna":  { color: "#C47E1A" },
   };
   const MONTH_MAP = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
+  const DAY_NAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
   let allData = [], selectedPOC = null, expandedIdx = null, selectedDate = "today";
 
@@ -370,6 +441,15 @@
 
   function todayKey() { const t = new Date(); return `${t.getDate()}/${t.getMonth()+1}/${t.getFullYear()}`; }
 
+  function keyToDate(key) {
+    const [d,m,y] = key.split("/").map(Number);
+    return new Date(y, m-1, d);
+  }
+
+  function dateToKey(date) {
+    return `${date.getDate()}/${date.getMonth()+1}/${date.getFullYear()}`;
+  }
+
   function matchesDate(dateStr) {
     const key = parseDateToKey(dateStr);
     return key ? key === (selectedDate === "today" ? todayKey() : selectedDate) : false;
@@ -377,7 +457,7 @@
 
   function fmtKey(key) {
     const [d,m,y] = key.split("/");
-    return `${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]} ${y}`;
+    return `${d} ${MONTH_NAMES[+m-1]} ${y}`;
   }
 
   function fmtPrice(val) {
@@ -430,33 +510,145 @@
   }
 
   function populatePicker() {
-    const keys = new Set();
-    allData.forEach(r => { const k = parseDateToKey(r["Posting Date"]); if (k) keys.add(k); });
-    // Sort ascending (oldest → newest), then slice from today onwards
-    const sorted = [...keys].sort((a,b) => {
-      const [da,ma,ya]=a.split("/").map(Number), [db,mb,yb]=b.split("/").map(Number);
-      return new Date(ya,ma-1,da) - new Date(yb,mb-1,db);
-    });
     const tk = todayKey();
     const [td,tm,ty] = tk.split("/").map(Number);
-    const todayDate = new Date(ty,tm-1,td);
-    // Only show today and future dates
-    const future = sorted.filter(k => {
-      const [d,m,y] = k.split("/").map(Number);
-      return new Date(y,m-1,d) >= todayDate;
-    });
+    const todayDate = new Date(ty, tm-1, td);
+
+    // Generate keys for -5 to +7 days
+    const rangeDays = [];
+    for (let i = -5; i <= 7; i++) {
+      const d = new Date(todayDate);
+      d.setDate(d.getDate() + i);
+      rangeDays.push(dateToKey(d));
+    }
+
+    // Also collect any future dates from data
+    const dataKeys = new Set();
+    allData.forEach(r => { const k = parseDateToKey(r["Posting Date"]); if (k) dataKeys.add(k); });
+
     const p = document.getElementById("date-picker");
     p.innerHTML = `<option value="today">Today — ${fmtKey(tk)}</option>`;
-    future.forEach(k => {
-      if (k === tk) return; // skip today, already shown above
+
+    rangeDays.forEach(k => {
+      if (k === tk) return;
       const o = document.createElement("option");
-      o.value = k; o.textContent = fmtKey(k);
+      const [d,m,y] = k.split("/").map(Number);
+      const date = new Date(y, m-1, d);
+      const diff = Math.round((date - todayDate) / 86400000);
+      const diffLabel = diff < 0 ? `${Math.abs(diff)}d ago` : `+${diff}d`;
+      o.value = k;
+      o.textContent = `${fmtKey(k)} (${diffLabel})`;
       p.appendChild(o);
+    });
+
+    // Add any data dates outside the range
+    [...dataKeys].sort().forEach(k => {
+      if (rangeDays.includes(k) || k === tk) return;
+      const [d,m,y] = k.split("/").map(Number);
+      const date = new Date(y, m-1, d);
+      if (date >= todayDate) {
+        const o = document.createElement("option");
+        o.value = k; o.textContent = fmtKey(k);
+        p.appendChild(o);
+      }
     });
   }
 
   function onDateChange() {
     selectedDate = document.getElementById("date-picker").value;
+    selectedPOC = null; expandedIdx = null; render();
+  }
+
+  function renderChart() {
+    const tk = todayKey();
+    const [td,tm,ty] = tk.split("/").map(Number);
+    const todayDate = new Date(ty, tm-1, td);
+
+    // Build date range: -5 to +7 days
+    const cols = [];
+    for (let i = -5; i <= 7; i++) {
+      const d = new Date(todayDate);
+      d.setDate(d.getDate() + i);
+      const key = dateToKey(d);
+      const count = allData.filter(r => parseDateToKey(r["Posting Date"]) === key).length;
+      cols.push({ key, date: d, count, isToday: i === 0, offset: i });
+    }
+
+    const maxCount = Math.max(...cols.map(c => c.count), 1);
+    const yMax = Math.ceil(maxCount * 1.2) || 4;
+    const yStep = Math.max(1, Math.ceil(yMax / 4));
+    const yTicks = [];
+    for (let v = 0; v <= yMax; v += yStep) yTicks.push(v);
+    if (yTicks[yTicks.length-1] < yMax) yTicks.push(yMax);
+
+    // Y axis
+    document.getElementById("y-axis").innerHTML = yTicks.map(v =>
+      `<div class="y-label">${v}</div>`
+    ).join("");
+    document.getElementById("y-lines").innerHTML = yTicks.map(() =>
+      `<div class="chart-line"></div>`
+    ).join("");
+
+    const chartEl = document.getElementById("bar-chart");
+    // Remove old bar cols
+    [...chartEl.querySelectorAll(".bar-col")].forEach(el => el.remove());
+
+    const BAR_HEIGHT = 180;
+    const selectedKey = selectedDate === "today" ? tk : selectedDate;
+
+    cols.forEach(col => {
+      const pct = col.count / yTicks[yTicks.length-1];
+      const h = col.count === 0 ? 3 : Math.max(4, Math.round(pct * BAR_HEIGHT));
+      const isSelected = col.key === selectedKey;
+
+      let barColor;
+      if (col.isToday) barColor = "#2563EB";
+      else if (col.offset < 0) barColor = "#D4CFC8";
+      else barColor = "#374151";
+
+      if (col.count === 0) barColor = "#E5E1DB";
+
+      const div = document.createElement("div");
+      div.className = "bar-col";
+      div.innerHTML = `
+        <div class="bar-wrap">
+          <div class="bar ${col.count===0?'bar-zero':''}"
+            onclick="jumpToDate('${col.key}')"
+            style="height:${h}px;background:${isSelected?'#2563EB':barColor};box-shadow:${isSelected?'0 0 0 2px #2563EB44':''};outline:${isSelected?'2px solid #2563EB':'none'};outline-offset:2px;"
+            title="${col.count} creator${col.count!==1?'s':''} on ${fmtKey(col.key)}">
+            <div class="bar-count">${col.count || ''}</div>
+          </div>
+        </div>
+        <div class="bar-label-row">
+          ${col.isToday ? `<div class="bar-today-marker">Today</div>` : `<div style="height:13px"></div>`}
+          <div class="bar-date">${col.date.getDate()} ${MONTH_NAMES[col.date.getMonth()]}</div>
+          <div class="bar-day">${DAY_NAMES[col.date.getDay()]}</div>
+        </div>
+      `;
+      chartEl.appendChild(div);
+    });
+  }
+
+  function jumpToDate(key) {
+    const tk = todayKey();
+    const picker = document.getElementById("date-picker");
+    if (key === tk) {
+      picker.value = "today";
+      selectedDate = "today";
+    } else {
+      // Make sure option exists
+      let found = false;
+      for (const opt of picker.options) {
+        if (opt.value === key) { picker.value = key; found = true; break; }
+      }
+      if (!found) {
+        const o = document.createElement("option");
+        o.value = key; o.textContent = fmtKey(key);
+        picker.appendChild(o);
+        picker.value = key;
+      }
+      selectedDate = key;
+    }
     selectedPOC = null; expandedIdx = null; render();
   }
 
@@ -467,7 +659,7 @@
     const filtered = selectedPOC ? all.filter(r => getPOCKey(r["POC"])===selectedPOC) : all;
     const isToday = selectedDate==="today" || selectedDate===todayKey();
 
-    document.getElementById("hero-eyebrow").textContent = isToday ? "Going Live Today" : `Going Live · ${fmtKey(selectedDate)}`;
+    document.getElementById("hero-eyebrow").textContent = isToday ? "Going Live Today" : `Going Live · ${fmtKey(selectedDate==="today"?todayKey():selectedDate)}`;
     document.getElementById("hero-count").textContent = all.length;
     document.getElementById("hero-sub").textContent = all.length === 0
       ? "No creators\nscheduled"
@@ -481,7 +673,7 @@
       const color = POC_META[poc].color;
       return `<div class="poc-pill ${count===0?'inactive':active?'active':''}"
         onclick="${count>0?`togglePOC('${poc}')`:''}">
-        <div class="poc-num" style="color:${count>0?color:'var(--dim)'}">${count}</div>
+        <div class="poc-num" style="color:${count>0?color:'var(--text-3)'}">${count}</div>
         <div class="poc-label">${poc}</div>
       </div>`;
     }).join("");
@@ -493,7 +685,7 @@
         [null, ...Object.keys(byPOC)].map(poc => {
           const active = selectedPOC===poc;
           const count = poc===null ? all.length : (byPOC[poc]?.length||0);
-          const color = poc ? (POC_META[getPOCKey(poc)]?.color||"#888") : "var(--gold)";
+          const color = poc ? (POC_META[getPOCKey(poc)]?.color||"#888") : "var(--text)";
           return `<button class="filter-tab ${active?'active':''}"
             onclick="togglePOC(${poc?`'${poc}'`:'null'})"
             style="${active?`color:${color};border-bottom-color:${color};`:''}">
@@ -526,9 +718,9 @@
 
         const details = expanded ? `<div class="card-details">
           <div><div class="detail-label">Date</div><div class="detail-value">${c["Posting Date"]||"—"}</div></div>
-          <div><div class="detail-label">POC</div><div class="detail-value" style="color:${color}">${pocKey}</div></div>
+          <div><div class="detail-label">POC</div><div class="detail-value" style="color:${color};font-weight:500">${pocKey}</div></div>
           <div><div class="detail-label">Price</div><div class="detail-value">${fmtPrice(c["Price Paid"])}</div></div>
-          <div><div class="detail-label">Sheet</div><div class="detail-value" style="color:var(--muted)">${c["_sheet"]}</div></div>
+          <div><div class="detail-label">Sheet</div><div class="detail-value" style="color:var(--text-2)">${c["_sheet"]}</div></div>
           ${link?`<div class="detail-link"><div class="detail-label">Profile</div><a href="${link.startsWith("http")?link:"https://"+link}" target="_blank">${link}</a></div>`:""}
           ${extras}
         </div>` : "";
@@ -548,6 +740,8 @@
 
     document.getElementById("total-count").textContent = allData.length;
     document.getElementById("live-count").textContent = all.length;
+
+    renderChart();
   }
 
   function togglePOC(poc) { selectedPOC = selectedPOC===poc ? null : poc; expandedIdx=null; render(); }
